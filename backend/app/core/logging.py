@@ -18,3 +18,5 @@ def setup_logging(log_level: str = "INFO"):
         ],
         force=True,
     )
+
+logger = logging.getLogger(__name__)
