@@ -1,11 +1,13 @@
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
+from typing import Literal
 
 from backend.app.tools.base import BaseTool
 
 
 class CalculatorArgs(BaseModel):
-    operation: str = Field(
+    model_config = ConfigDict(extra="forbid")
+    operation: Literal["add", "subtract", "multiply", "divide"] = Field(
         description="Operation to perform: add, subtract, multiply, divide"
     )
     a: float = Field(description="First numeric operand")

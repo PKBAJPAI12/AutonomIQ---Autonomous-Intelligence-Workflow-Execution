@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 class BaseTool(BaseModel):
     name: str = ""
@@ -14,8 +14,15 @@ class BaseTool(BaseModel):
         }
 
     def validate_args(self, args: dict[str, any]) -> BaseModel:
-        """Validates the provided arguments against the tool's argument schema."""
-        return self.args_schema.model_validate(**args)
+        """
+        Validate raw arguments against the tool's Pydantic schema.
+        Returns a validated Pydantic model.
+        """
+        try:
+            return self.args_schema.model_validate(arguments)
+
+        except ValidationError:
+            raise
 
     def execute(self, args: dict[str, any]) -> any:
         """Executes the tool with the provided arguments. This method should be overridden by subclasses."""

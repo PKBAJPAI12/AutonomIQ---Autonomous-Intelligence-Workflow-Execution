@@ -2,12 +2,13 @@
 import sqlite3
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 from backend.app.tools.base import BaseTool
 
 
 class DatabaseQueryArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     query: str = Field(
         description=(
             "SQL SELECT query to retrieve information "
