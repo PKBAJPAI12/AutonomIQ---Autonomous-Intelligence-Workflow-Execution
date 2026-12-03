@@ -1,4 +1,4 @@
-Yes. Let's treat this as a **complete project roadmap + master project card**, not just a list of tasks. We will use it as our master tracker throughout the development journey.
+Yes, Let's treat this as a **complete project roadmap + master project card**, not just a list of tasks. We will use it as our master tracker throughout the development journey.
 
 The objective is that you don't just finish a project—you understand every architectural decision, every technology, every failure scenario, and can explain the project confidently in a Senior AI/GenAI Engineer interview.
 
